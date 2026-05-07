@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Task</title>
+</head>
+<body>
+
+<h2>THÊM CÔNG VIỆC</h2>
+
+<form th:action="@{/tasks/save}"
+      th:object="${taskItem}"
+      method="post">
+
+  <div>
+
+    ID:
+
+    <input type="text" th:field="*{id}">
+
+  </div>
+
+  <br>
+
+  <div>
+
+    Title:
+
+    <input type="text" th:field="*{title}">
+
+    <br>
+
+    <span style="color:red"
+          th:if="${#fields.hasErrors('title')}"
+          th:errors="*{title}">
+        </span>
+
+  </div>
+
+  <br>
+
+  <div>
+
+    Deadline:
+
+    <input type="date" th:field="*{deadline}">
+
+    <br>
+
+    <span style="color:red"
+          th:if="${#fields.hasErrors('deadline')}"
+          th:errors="*{deadline}">
+        </span>
+
+  </div>
+
+  <br>
+
+  <div>
+
+    Priority:
+
+    <select th:field="*{priority}">
+      <option value="">--Chọn--</option>
+      <option value="HIGH">HIGH</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="LOW">LOW</option>
+    </select>
+
+    <br>
+
+    <span style="color:red"
+          th:if="${#fields.hasErrors('priority')}"
+          th:errors="*{priority}">
+        </span>
+
+  </div>
+
+  <br>
+
+  <button type="submit">Lưu</button>
+
+</form>
+
+</body>
+</html>
